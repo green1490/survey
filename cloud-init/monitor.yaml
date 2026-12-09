@@ -1,0 +1,18 @@
+#cloud-config
+
+packages:
+  - podman
+
+runcmd:
+  # for check_icmp to work we need to add NET_RAW
+  - |
+    podman run -dit \
+      --name monitoring \
+      -e CMK_PASSWORD=admin \
+      -e TZ=Europe/Budapest \
+      -v monitoring:/omd/sites \
+      --mount type=tmpfs,destination=/opt/omd/sites/cmk/tmp,tmpfs-mode=1777 \
+      --cap-add NET_RAW \
+      -p 8080:5000 \
+      -p 8000:8000 \
+      docker.io/checkmk/check-mk-community:2.5.0-2026.12.09
