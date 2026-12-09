@@ -1,3 +1,3 @@
-module "formbricks_storage" {
+module "pool" {
   source = "./modules/storage"
 }
