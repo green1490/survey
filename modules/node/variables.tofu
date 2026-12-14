@@ -39,3 +39,12 @@ variable "ipv4" {
   type = string
   nullable = true
 }
+
+variable "file" {
+  description = "Upload file into the instance"
+  type = object({
+    path = string
+    destination = string
+  })
+  nullable = true
+}

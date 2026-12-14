@@ -9,4 +9,8 @@ module "formbricks" {
   fingerprint = module.image.fingerprint
   # static ip
   ipv4 = "172.16.1.100"
+  file = {
+    path = "files/check-mk-agent_2.5.0-2026.12.09-1_all.deb"
+    destination = "/tmp/check-mk-agent_2.5.0-2026.12.09-1_all.deb"
+  }
 }

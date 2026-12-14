@@ -51,3 +51,4 @@ runcmd:
       EOF
       chmod 600 .env
   - [ docker, compose, -p, formbricks, up, -d ]
+  - [ dpkg, -i, /tmp/check-mk-agent_2.5.0-2026.12.09-1_all.deb ]

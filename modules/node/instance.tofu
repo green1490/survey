@@ -23,6 +23,18 @@ resource "incus_instance" "node" {
     }
   }
 
+  wait_for {
+    type = "agent"
+  }
+
+  dynamic "file" {
+    for_each = var.file != null ? [1] : []
+    content {
+      source_path = var.file.path
+      target_path = var.file.destination
+    }
+  }
+
   dynamic "device" {
     for_each = var.ipv4 != null ? [1] : []
     content {

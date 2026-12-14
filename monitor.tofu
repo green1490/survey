@@ -8,4 +8,5 @@ module "monitor" {
   ipv4 = "172.16.1.200"
   network_name = module.bridge.network_name
   storage_name = module.pool.storage_name
+  file = null
 }
