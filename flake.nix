@@ -14,6 +14,8 @@
         opentofu
         kubectl
         kubernetes-helm
+        go
+        gopls
       ];
     };
   };
